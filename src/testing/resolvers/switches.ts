@@ -60,11 +60,11 @@ const switchResolvers = {
   },
   getSwitch: {
     resolved: false,
-    handler: () =>
+    handler: (switches = mockSwitches.items) =>
       http.get(`${BASE_URL}MAAS/a/v3/switches/:switch_id`, ({ params }) => {
         const id = Number(params.switch_id);
         if (!id) return HttpResponse.error();
-        const sw = mockSwitches.items.find((s) => s.id === id);
+        const sw = switches.find((s) => s.id === id);
         switchResolvers.getSwitch.resolved = true;
         return sw ? HttpResponse.json(sw) : HttpResponse.error();
       }),
